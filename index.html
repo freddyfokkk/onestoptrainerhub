@@ -283,18 +283,13 @@
               <label for="phone" class="block text-sm font-bold">WhatsApp / Phone <span class="font-normal text-slate-500">(optional)</span></label>
               <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+65 9123 4567" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-3 text-base">
             </div>
-            <div class="grid gap-4 sm:grid-cols-2">
+            <div class="grid gap-4">
               <div>
                 <label for="setupType" class="block text-sm font-bold">Current Coaching Setup</label>
                 <select id="setupType" name="setupType" class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-base">
                   <option>Freelance PT</option>
                   <option>Independent / Hybrid</option>
                 </select>
-              </div>
-              <div>
-                <label for="activeClients" class="block text-sm font-bold">Active Clients Count <span class="text-brand-dark" aria-hidden="true">*</span></label>
-                <input id="activeClients" name="activeClients" type="number" inputmode="numeric" min="0" max="9999" step="1" required class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-3 text-base tnum" aria-describedby="err-activeClients">
-                <p id="err-activeClients" class="mt-1 hidden text-sm font-medium text-red-600"></p>
               </div>
             </div>
             <!-- spam trap: real people never see or fill this -->
@@ -322,7 +317,6 @@
             <div class="flex justify-between gap-4 px-4 py-3"><dt class="text-slate-500">Price</dt><dd id="sumPrice" class="text-right font-bold"></dd></div>
             <div class="flex justify-between gap-4 px-4 py-3"><dt class="text-slate-500">Name</dt><dd id="sumName" class="break-all text-right font-bold"></dd></div>
             <div class="flex justify-between gap-4 px-4 py-3"><dt class="text-slate-500">Email</dt><dd id="sumEmail" class="break-all text-right font-bold"></dd></div>
-            <div class="flex justify-between gap-4 px-4 py-3"><dt class="text-slate-500">Active clients</dt><dd id="sumClients" class="text-right font-bold tnum"></dd></div>
           </dl>
           <a href="https://sf-trainergymflow.streamlit.app/" class="mt-6 block rounded-xl bg-navy-900 px-5 py-3.5 font-bold text-white transition hover:bg-navy-800">Open One-Stop Trainer Hub</a>
           <button type="button" id="doneBtn" class="mt-3 text-sm font-semibold text-slate-600 hover:text-navy-900">Close</button>
@@ -400,7 +394,7 @@ function setErr(field, msg) {
   input.setAttribute("aria-invalid", msg ? "true" : "false");
   input.classList.toggle("border-red-500", !!msg); input.classList.toggle("border-slate-300", !msg);
 }
-function clearErrors() { ["fullName", "email", "activeClients"].forEach((f) => setErr(f, "")); $("submitError").classList.add("hidden"); }
+function clearErrors() { ["fullName", "email"].forEach((f) => setErr(f, "")); $("submitError").classList.add("hidden"); }
 function validate() {
   clearErrors();
   const bad = [];
@@ -408,9 +402,6 @@ function validate() {
   const em = $("email").value.trim();
   if (!em) { setErr("email", "Enter your email address."); bad.push("email"); }
   else if (!EMAIL_RE.test(em)) { setErr("email", "Enter a valid email address, like name@example.com."); bad.push("email"); }
-  const n = $("activeClients").value.trim();
-  if (n === "") { setErr("activeClients", "Enter how many clients you have (0 if none yet)."); bad.push("activeClients"); }
-  else if (!/^\d+$/.test(n) || Number(n) > 9999) { setErr("activeClients", "Enter a whole number, like 12."); bad.push("activeClients"); }
   if (bad.length) $(bad[0]).focus();
   return bad.length === 0;
 }
@@ -464,7 +455,6 @@ form.addEventListener("submit", async (e) => {
     email: $("email").value.trim(),
     phone: $("phone").value.trim(),
     setupType: $("setupType").value,
-    activeClients: Number($("activeClients").value),
     sourceUrl: location.href
   };
   if (!configured()) { showError("Sign-up is not connected yet. The site owner still needs to set LEAD_ENDPOINT_URL."); return; }
@@ -489,7 +479,6 @@ function showSuccess(p) {
   $("sumPrice").textContent = plan.price;
   $("sumName").textContent = p ? p.fullName : $("fullName").value.trim();
   $("sumEmail").textContent = p ? p.email : $("email").value.trim();
-  $("sumClients").textContent = p ? String(p.activeClients) : $("activeClients").value.trim();
   $("formView").classList.add("hidden"); $("successView").classList.remove("hidden");
   form.reset(); $("successTitle").focus();
 }
