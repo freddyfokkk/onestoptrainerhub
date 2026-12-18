@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-Stop Trainer Hub: client, package and schedule software for personal trainers</title>
+<meta name="description" content="One-Stop Trainer Hub replaces spreadsheets for freelance personal trainers and independent trainers: client profiles, session packages, routines, scheduling, workout logs and progress tracking in one workspace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { navy: { 950: "#0B1220", 900: "#0F172A", 800: "#1E293B", 700: "#334155" }, brand: { DEFAULT: "#F97316", dark: "#EA580C", soft: "#FFF1E6" } },
+      fontFamily: { display: ["Sora", "system-ui", "sans-serif"], sans: ["DM Sans", "system-ui", "sans-serif"] }
+    } }
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { font-family: "DM Sans", system-ui, sans-serif; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid #F97316; outline-offset: 2px; }
+  .modal-open { overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) { * , *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body class="bg-slate-50 text-navy-900 antialiased">
+
+<!-- ================= NAV ================= -->
+<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6" aria-label="Main">
+    <a href="#top" class="flex items-center gap-2.5 font-display text-[15px] font-bold tracking-tight text-navy-900">
+      <span class="grid h-9 w-9 place-items-center rounded-lg bg-navy-900 text-brand" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
+      </span>
+      One-Stop Trainer Hub
+    </a>
+    <div class="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
+      <a class="hover:text-navy-900" href="#features">Features</a>
+      <a class="hover:text-navy-900" href="#how-it-works">How It Works</a>
+      <a class="hover:text-navy-900" href="#pricing">Pricing</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="https://sf-trainergymflow.streamlit.app/" class="hidden text-sm font-semibold text-slate-600 hover:text-navy-900 sm:inline">Trainer Login</a>
+      <button type="button" data-open-modal="trial" class="rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-dark">
+        <span class="hidden sm:inline">Start 7-Day Free Trial</span><span class="sm:hidden">Free Trial</span>
+      </button>
+      <button type="button" id="menuBtn" class="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 md:hidden" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white md:hidden">
+    <div class="mx-auto flex max-w-6xl flex-col px-4 py-2 text-base font-medium">
+      <a class="py-3" href="#features">Features</a>
+      <a class="py-3" href="#how-it-works">How It Works</a>
+      <a class="py-3" href="#pricing">Pricing</a>
+      <a class="py-3 text-slate-600" href="https://sf-trainergymflow.streamlit.app/">Trainer Login</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="relative overflow-hidden bg-white">
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-full bg-[radial-gradient(60rem_30rem_at_90%_-10%,#FFF1E6,transparent)]" aria-hidden="true"></div>
+  <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:py-20">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand-soft px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand-dark">
+        For freelance PTs and independent trainers
+      </p>
+      <h1 class="mt-5 font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+        Stop running your training business from spreadsheets.
+      </h1>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">
+        Packages, sessions, routines and progress for every client, in one workspace. Know who has sessions left, who is about to expire and who needs a new program, without opening a single sheet.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <button type="button" data-open-modal="trial" class="rounded-xl bg-brand px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-orange-500/25 transition hover:bg-brand-dark">Start Free Trial</button>
+        <a href="#pricing" class="rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-center text-base font-bold text-navy-900 transition hover:border-navy-900">See Monthly Rates</a>
+      </div>
+      <p class="mt-4 text-sm text-slate-500">7 days free. Unlimited clients. No credit card required.</p>
+    </div>
+
+    <!-- UI mockup card -->
+    <div class="relative">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl shadow-slate-900/10 sm:p-6" role="img" aria-label="Sample screen showing a client's session package: 36 sessions purchased, 22 used, 14 remaining, paid, with a progress overview.">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Sessions &amp; Packages</p>
+            <p class="mt-1 font-display text-lg font-bold">Sample client: Sarah L.</p>
+          </div>
+          <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">Paid</span>
+        </div>
+        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="rounded-xl bg-navy-900 p-3.5 text-white"><p class="font-display text-3xl font-extrabold tnum">36</p><p class="mt-0.5 text-[11px] font-medium leading-tight text-slate-300">Sessions Purchased</p></div>
+          <div class="rounded-xl bg-slate-100 p-3.5"><p class="font-display text-3xl font-extrabold tnum">22</p><p class="mt-0.5 text-[11px] font-medium leading-tight text-slate-600">Utilised</p></div>
+          <div class="rounded-xl bg-brand-soft p-3.5"><p class="font-display text-3xl font-extrabold text-brand-dark tnum">14</p><p class="mt-0.5 text-[11px] font-medium leading-tight text-slate-600">Remaining Sessions</p></div>
+          <div class="rounded-xl bg-slate-100 p-3.5"><p class="font-display text-3xl font-extrabold tnum">48</p><p class="mt-0.5 text-[11px] font-medium leading-tight text-slate-600">Recommended</p></div>
+        </div>
+        <div class="mt-5">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-600"><span>Package used</span><span class="tnum">22 of 36</span></div>
+          <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-200"><div class="h-full w-[61%] rounded-full bg-brand"></div></div>
+          <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-500"><span>Rate: S$ 85 / session</span><span>Expires: 28 Feb 2027</span></div>
+        </div>
+        <div class="mt-5 border-t border-slate-200 pt-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Progress Overview</p>
+          <div class="mt-3 flex items-end gap-4">
+            <svg viewBox="0 0 220 64" class="h-16 w-full max-w-[220px]" fill="none" aria-hidden="true">
+              <path d="M2 54 L40 48 L78 50 L116 36 L154 28 L192 16 L218 10" stroke="#F97316" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="218" cy="10" r="4.5" fill="#F97316"/>
+              <path d="M2 62h216" stroke="#E2E8F0" stroke-width="1.5"/>
+            </svg>
+            <div class="shrink-0 text-right"><p class="font-display text-xl font-extrabold text-emerald-600 tnum">-4.2 kg</p><p class="text-[11px] text-slate-500">since session 1</p></div>
+          </div>
+        </div>
+      </div>
+      <p class="mt-3 text-center text-xs text-slate-400">Sample data for illustration</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+  <div class="max-w-2xl">
+    <p class="text-sm font-bold uppercase tracking-wider text-brand-dark">All-in-one PT workspace</p>
+    <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">One dashboard instead of five spreadsheets and a pricey gym app.</h2>
+    <p class="mt-4 text-lg text-slate-600">Everything you use to coach a client, from the first assessment to the last session of the package.</p>
+  </div>
+  <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <article class="rounded-2xl border border-slate-200 bg-white p-6">
+      <div class="grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand-dark"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 010 6.4M18.5 14.8c1.7.7 2.8 2.4 3 5.2"/></svg></div>
+      <h3 class="mt-4 font-display text-lg font-bold">Client Profiles &amp; Onboarding</h3>
+      <p class="mt-2 text-slate-600">Keep contact details, fitness assessments and goals on one profile, so every session starts with the full picture.</p>
+    </article>
+    <article class="rounded-2xl border border-slate-200 bg-white p-6">
+      <div class="grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand-dark"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2a2 2 0 000-4z"/><path d="M14 6v12" stroke-dasharray="2 3"/></svg></div>
+      <h3 class="mt-4 font-display text-lg font-bold">Training Sessions &amp; Packages</h3>
+      <p class="mt-2 text-slate-600">See sessions purchased, utilised, remaining and recommended, with per-session rates in SGD, package expiry dates and payment status.</p>
+    </article>
+    <article class="rounded-2xl border border-slate-200 bg-white p-6">
+      <div class="grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand-dark"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></div>
+      <h3 class="mt-4 font-display text-lg font-bold">Workspace Routine Builder</h3>
+      <p class="mt-2 text-slate-600">Build structured workout programs day by day, with calorie and macro calculations built in.</p>
+    </article>
+    <article class="rounded-2xl border border-slate-200 bg-white p-6">
+      <div class="grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand-dark"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3"/></svg></div>
+      <h3 class="mt-4 font-display text-lg font-bold">PT Schedule &amp; Workout Logs</h3>
+      <p class="mt-2 text-slate-600">Plan your week on a clean calendar and log every workout, session by session, in the same place.</p>
+    </article>
+    <article class="rounded-2xl border border-slate-200 bg-white p-6">
+      <div class="grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand-dark"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="M13 8l3-3 3 3" opacity="0"/></svg></div>
+      <h3 class="mt-4 font-display text-lg font-bold">Progress Dashboard</h3>
+      <p class="mt-2 text-slate-600">Show clients their progress over time with visual charts that make the results easy to see.</p>
+    </article>
+    <article class="rounded-2xl border border-slate-200 bg-white p-6">
+      <div class="grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand-dark"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.4-3 7.8-7.5 9.5-4.5-1.7-7.5-5.1-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3 class="mt-4 font-display text-lg font-bold">Meal Check-In &amp; PAR-Q</h3>
+      <p class="mt-2 text-slate-600">Clients check in their meals from a link, and complete and sign the PAR-Q on screen before you build their program.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how-it-works" class="bg-navy-900 text-white">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+    <p class="text-sm font-bold uppercase tracking-wider text-brand">How it works</p>
+    <h2 class="mt-3 max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-4xl">From sign-up to your first tracked session in three steps.</h2>
+    <ol class="mt-12 grid gap-6 md:grid-cols-3">
+      <li class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-brand font-display text-lg font-extrabold">1</span>
+        <h3 class="mt-4 font-display text-lg font-bold">Choose your plan</h3>
+        <p class="mt-2 text-slate-300">Pick your plan or the 7-day free trial and submit your details.</p>
+      </li>
+      <li class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-brand font-display text-lg font-extrabold">2</span>
+        <h3 class="mt-4 font-display text-lg font-bold">Set up your workspace</h3>
+        <p class="mt-2 text-slate-300">Get your trainer workspace access and set up client profiles, packages and workout routines in minutes.</p>
+      </li>
+      <li class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <span class="grid h-10 w-10 place-items-center rounded-full bg-brand font-display text-lg font-extrabold">3</span>
+        <h3 class="mt-4 font-display text-lg font-bold">Track everything</h3>
+        <p class="mt-2 text-slate-300">Track every session, workout log and client milestone in one place.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+  <div class="mx-auto max-w-2xl text-center">
+    <p class="text-sm font-bold uppercase tracking-wider text-brand-dark">Pricing</p>
+    <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Simple monthly rates in Singapore dollars.</h2>
+    <p class="mt-4 text-lg text-slate-600">Start free for 7 days. Pick a paid plan when you are ready.</p>
+  </div>
+  <div class="mx-auto mt-12 grid max-w-4xl items-stretch gap-6 lg:grid-cols-2">
+    <!-- Trial -->
+    <div class="flex flex-col rounded-2xl border border-slate-200 bg-white p-7">
+      <h3 class="font-display text-lg font-bold">Starter Trial</h3>
+      <p class="mt-4 flex items-baseline gap-1.5"><span class="font-display text-4xl font-extrabold">Free</span><span class="text-slate-500">for 7 days</span></p>
+      <ul class="mt-6 flex-1 space-y-3 text-slate-700">
+        <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited clients</li>
+        <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Full access to all modules</li>
+        <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No credit card required</li>
+      </ul>
+      <button type="button" data-open-modal="trial" class="mt-8 rounded-xl border-2 border-navy-900 px-5 py-3 font-bold text-navy-900 transition hover:bg-navy-900 hover:text-white">Start 7-Day Free Trial</button>
+    </div>
+    <!-- Solo -->
+    <div class="relative flex flex-col rounded-2xl border-2 border-brand bg-white p-7 shadow-xl shadow-orange-500/10 lg:-my-3 lg:py-10">
+      <span class="absolute -top-3.5 left-7 rounded-full bg-brand px-3.5 py-1 text-xs font-extrabold uppercase tracking-wide text-white">Most Popular</span>
+      <h3 class="font-display text-lg font-bold">Solo Freelance PT</h3>
+      <p class="mt-4 flex items-baseline gap-1.5"><span class="font-display text-4xl font-extrabold tnum">S$ 29.98</span><span class="text-slate-500">/ month</span></p>
+      <ul class="mt-6 flex-1 space-y-3 text-slate-700">
+        <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Unlimited clients</li>
+        <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Session &amp; package tracking</li>
+        <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Routine builder</li>
+        <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Workout logs</li>
+        <li class="flex gap-3"><svg class="mt-0.5 h-5 w-5 shrink-0 text-brand-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Progress dashboards</li>
+      </ul>
+      <button type="button" data-open-modal="solo" class="mt-8 rounded-xl bg-brand px-5 py-3 font-bold text-white shadow-lg shadow-orange-500/25 transition hover:bg-brand-dark">Choose Solo PT</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:pb-24">
+  <div class="rounded-3xl bg-navy-900 px-6 py-12 text-center text-white sm:px-12">
+    <h2 class="mx-auto max-w-2xl font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Your next client package should not live in a spreadsheet.</h2>
+    <p class="mx-auto mt-4 max-w-xl text-slate-300">Try every module free for 7 days with unlimited clients.</p>
+    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <button type="button" data-open-modal="trial" class="rounded-xl bg-brand px-7 py-3.5 font-bold text-white transition hover:bg-brand-dark">Start 7-Day Free Trial</button>
+      <a href="https://sf-trainergymflow.streamlit.app/" class="rounded-xl border border-white/30 px-7 py-3.5 font-bold text-white transition hover:bg-white/10">Trainer Login</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="border-t border-slate-200 bg-white">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:px-6">
+    <p class="font-display font-bold text-navy-900">One-Stop Trainer Hub</p>
+    <p>Built for freelance personal trainers and independent trainers in Singapore.</p>
+    <a class="font-semibold text-slate-600 hover:text-navy-900" href="https://sf-trainergymflow.streamlit.app/">Trainer Login</a>
+  </div>
+</footer>
+
+<!-- ================= MODAL ================= -->
+<div id="modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div id="backdrop" class="absolute inset-0 bg-navy-950/70"></div>
+  <div class="absolute inset-0 overflow-y-auto">
+    <div class="flex min-h-full items-end justify-center p-0 sm:items-center sm:p-6">
+      <div class="relative w-full max-w-lg rounded-t-2xl bg-white p-6 shadow-2xl sm:rounded-2xl sm:p-8">
+        <button type="button" id="closeBtn" class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-lg text-slate-500 hover:bg-slate-100" aria-label="Close">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+
+        <!-- form view -->
+        <div id="formView">
+          <h2 id="modalTitle" class="pr-10 font-display text-2xl font-extrabold tracking-tight">Get your trainer workspace</h2>
+          <p class="mt-1.5 text-sm text-slate-600">Tell us a little about your coaching setup. We will set up your access.</p>
+          <form id="leadForm" class="mt-6 space-y-4" novalidate>
+            <div>
+              <label for="plan" class="block text-sm font-bold">Plan</label>
+              <select id="plan" name="plan" class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-base">
+                <option value="trial">7-Day Free Trial</option>
+                <option value="solo">Solo PT - S$ 29.98/mo</option>
+              </select>
+            </div>
+            <div>
+              <label for="fullName" class="block text-sm font-bold">Full Name <span class="text-brand-dark" aria-hidden="true">*</span></label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" required class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-3 text-base" aria-describedby="err-fullName">
+              <p id="err-fullName" class="mt-1 hidden text-sm font-medium text-red-600"></p>
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-bold">Email Address <span class="text-brand-dark" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-3 text-base" aria-describedby="err-email">
+              <p id="err-email" class="mt-1 hidden text-sm font-medium text-red-600"></p>
+            </div>
+            <div>
+              <label for="phone" class="block text-sm font-bold">WhatsApp / Phone <span class="font-normal text-slate-500">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+65 9123 4567" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-3 text-base">
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="setupType" class="block text-sm font-bold">Current Coaching Setup</label>
+                <select id="setupType" name="setupType" class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-base">
+                  <option>Freelance PT</option>
+                  <option>Independent / Hybrid</option>
+                </select>
+              </div>
+              <div>
+                <label for="activeClients" class="block text-sm font-bold">Active Clients Count <span class="text-brand-dark" aria-hidden="true">*</span></label>
+                <input id="activeClients" name="activeClients" type="number" inputmode="numeric" min="0" max="9999" step="1" required class="mt-1.5 w-full rounded-lg border border-slate-300 px-3.5 py-3 text-base tnum" aria-describedby="err-activeClients">
+                <p id="err-activeClients" class="mt-1 hidden text-sm font-medium text-red-600"></p>
+              </div>
+            </div>
+            <!-- spam trap: real people never see or fill this -->
+            <div class="absolute -left-[9999px]" aria-hidden="true"><label>Leave this empty<input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+            <div id="submitError" class="hidden rounded-lg border border-red-200 bg-red-50 p-3.5 text-sm text-red-800" role="alert" aria-live="assertive"></div>
+
+            <button type="submit" id="submitBtn" class="flex w-full items-center justify-center gap-2.5 rounded-xl bg-brand px-5 py-3.5 text-base font-bold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-70">
+              <svg id="spinner" class="hidden h-5 w-5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".3" stroke-width="3"/><path d="M21 12a9 9 0 00-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+              <span id="submitLabel">Submit</span>
+            </button>
+            <p class="text-center text-xs text-slate-500">We only use your details to set up your workspace and reply to you.</p>
+          </form>
+        </div>
+
+        <!-- success view -->
+        <div id="successView" class="hidden text-center" aria-live="polite">
+          <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-100 text-emerald-700">
+            <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </div>
+          <h2 id="successTitle" tabindex="-1" class="mt-4 font-display text-2xl font-extrabold tracking-tight">You're in. Thank you!</h2>
+          <p class="mt-2 text-slate-600">We have your details and will be in touch to set up your trainer workspace access.</p>
+          <dl class="mt-6 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-slate-50 text-left text-sm">
+            <div class="flex justify-between gap-4 px-4 py-3"><dt class="text-slate-500">Plan</dt><dd id="sumPlan" class="text-right font-bold"></dd></div>
+            <div class="flex justify-between gap-4 px-4 py-3"><dt class="text-slate-500">Price</dt><dd id="sumPrice" class="text-right font-bold"></dd></div>
+            <div class="flex justify-between gap-4 px-4 py-3"><dt class="text-slate-500">Name</dt><dd id="sumName" class="break-all text-right font-bold"></dd></div>
+            <div class="flex justify-between gap-4 px-4 py-3"><dt class="text-slate-500">Email</dt><dd id="sumEmail" class="break-all text-right font-bold"></dd></div>
+            <div class="flex justify-between gap-4 px-4 py-3"><dt class="text-slate-500">Active clients</dt><dd id="sumClients" class="text-right font-bold tnum"></dd></div>
+          </dl>
+          <a href="https://sf-trainergymflow.streamlit.app/" class="mt-6 block rounded-xl bg-navy-900 px-5 py-3.5 font-bold text-white transition hover:bg-navy-800">Open One-Stop Trainer Hub</a>
+          <button type="button" id="doneBtn" class="mt-3 text-sm font-semibold text-slate-600 hover:text-navy-900">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   LEAD CAPTURE CONFIGURATION
+   ===================================================================== */
+const LEAD_ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbzgTAoSFEvu-aDgUaiVuZh4_KQY7dW-ZA2ACPLsLeQO5vE7QSmHKchkbkeDgBPFHDLSjQ/exec";
+const LEAD_PROVIDER = "apps_script";            // "apps_script" or "formspree"
+const CONTACT_EMAIL = "onestoptrainerhub@gmail.com";      // shown if a submission fails
+const CONTACT_WHATSAPP_URL = "";                // optional, e.g. "https://wa.me/6591234567"; leave empty to hide
+const SUBMIT_TIMEOUT_MS = 15000;
+/* ===================================================================== */
+
+const PLANS = {
+  trial:  { label: "7-Day Free Trial",           price: "Free for 7 days" },
+  solo:   { label: "Solo Freelance PT",          price: "S$ 29.98 / month" }
+};
+
+const $ = (id) => document.getElementById(id);
+const modal = $("modal"), form = $("leadForm"), planSel = $("plan");
+let lastFocus = null, submitting = false;
+
+/* ---------- mobile menu ---------- */
+const menuBtn = $("menuBtn"), mobileMenu = $("mobileMenu");
+menuBtn.addEventListener("click", () => {
+  const open = mobileMenu.classList.toggle("hidden") === false;
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+mobileMenu.addEventListener("click", (e) => { if (e.target.closest("a")) { mobileMenu.classList.add("hidden"); menuBtn.setAttribute("aria-expanded", "false"); } });
+
+/* ---------- modal open / close ---------- */
+function showForm() { $("formView").classList.remove("hidden"); $("successView").classList.add("hidden"); }
+function openModal(planKey) {
+  lastFocus = document.activeElement;
+  planSel.value = PLANS[planKey] ? planKey : "trial";
+  clearErrors(); showForm(); setLoading(false);
+  modal.classList.remove("hidden");
+  document.body.classList.add("modal-open");
+  setTimeout(() => $("fullName").focus(), 30);
+}
+function closeModal() {
+  if (submitting) return;
+  modal.classList.add("hidden");
+  document.body.classList.remove("modal-open");
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+document.querySelectorAll("[data-open-modal]").forEach((b) => b.addEventListener("click", () => openModal(b.dataset.openModal)));
+$("closeBtn").addEventListener("click", closeModal);
+$("doneBtn").addEventListener("click", closeModal);
+$("backdrop").addEventListener("click", closeModal);
+document.addEventListener("keydown", (e) => {
+  if (modal.classList.contains("hidden")) return;
+  if (e.key === "Escape") { closeModal(); return; }
+  if (e.key === "Tab") {   // keep keyboard focus inside the dialog
+    const f = [...modal.querySelectorAll("a[href], button:not([disabled]), input:not([tabindex='-1']), select")].filter((el) => el.offsetParent !== null);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+/* ---------- validation ---------- */
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function setErr(field, msg) {
+  const p = $("err-" + field), input = $(field);
+  p.textContent = msg; p.classList.toggle("hidden", !msg);
+  input.setAttribute("aria-invalid", msg ? "true" : "false");
+  input.classList.toggle("border-red-500", !!msg); input.classList.toggle("border-slate-300", !msg);
+}
+function clearErrors() { ["fullName", "email", "activeClients"].forEach((f) => setErr(f, "")); $("submitError").classList.add("hidden"); }
+function validate() {
+  clearErrors();
+  const bad = [];
+  if (!$("fullName").value.trim()) { setErr("fullName", "Enter your full name."); bad.push("fullName"); }
+  const em = $("email").value.trim();
+  if (!em) { setErr("email", "Enter your email address."); bad.push("email"); }
+  else if (!EMAIL_RE.test(em)) { setErr("email", "Enter a valid email address, like name@example.com."); bad.push("email"); }
+  const n = $("activeClients").value.trim();
+  if (n === "") { setErr("activeClients", "Enter how many clients you have (0 if none yet)."); bad.push("activeClients"); }
+  else if (!/^\d+$/.test(n) || Number(n) > 9999) { setErr("activeClients", "Enter a whole number, like 12."); bad.push("activeClients"); }
+  if (bad.length) $(bad[0]).focus();
+  return bad.length === 0;
+}
+
+/* ---------- submit ---------- */
+function setLoading(on) {
+  submitting = on;
+  $("submitBtn").disabled = on;
+  $("spinner").classList.toggle("hidden", !on);
+  $("submitLabel").textContent = on ? "Submitting..." : "Submit";
+}
+function showError(msg) {
+  const box = $("submitError");
+  const contact = [];
+  if (CONTACT_EMAIL) contact.push(`email <a class="font-bold underline" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`);
+  if (CONTACT_WHATSAPP_URL) contact.push(`<a class="font-bold underline" href="${CONTACT_WHATSAPP_URL}">message us on WhatsApp</a>`);
+  box.innerHTML = `<p class="font-bold">${msg}</p><p class="mt-1">Press Submit to try again${contact.length ? ", or " + contact.join(" or ") : ""}.</p>`;
+  box.classList.remove("hidden");
+}
+function configured() { return /^https:\/\//i.test(String(LEAD_ENDPOINT_URL)); }
+
+async function send(payload) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), SUBMIT_TIMEOUT_MS);
+  try {
+    if (LEAD_PROVIDER === "apps_script") {
+      const res = await fetch(LEAD_ENDPOINT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload), signal: ctrl.signal });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const reply = await res.json().catch(() => ({}));
+      if (reply.result === "duplicate") { const d = new Error("duplicate"); d.name = "DuplicateEmail"; throw d; }
+      if (reply.result !== "success") throw new Error(reply.error || "Unexpected reply");
+    } else if (LEAD_PROVIDER === "formspree") {
+      const res = await fetch(LEAD_ENDPOINT_URL, { method: "POST", headers: { "Accept": "application/json", "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ctrl.signal });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+    } else {
+      throw new Error("Unknown LEAD_PROVIDER: " + LEAD_PROVIDER);
+    }
+  } finally { clearTimeout(timer); }
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (submitting) return;
+  if ($("website").value) { showSuccess(); return; }
+  if (!validate()) return;
+  const plan = PLANS[planSel.value];
+  const payload = {
+    timestamp: new Date().toISOString(),
+    plan: plan.label,
+    fullName: $("fullName").value.trim(),
+    email: $("email").value.trim(),
+    phone: $("phone").value.trim(),
+    setupType: $("setupType").value,
+    activeClients: Number($("activeClients").value),
+    sourceUrl: location.href
+  };
+  if (!configured()) { showError("Sign-up is not connected yet. The site owner still needs to set LEAD_ENDPOINT_URL."); return; }
+  setLoading(true); $("submitError").classList.add("hidden");
+  try {
+    await send(payload);
+    setLoading(false); showSuccess(payload);
+  } catch (err) {
+    setLoading(false);
+    if (err && err.name === "DuplicateEmail") {
+      setErr("email", "This email is already registered. Use Trainer Login, or email us" + (CONTACT_EMAIL ? " at " + CONTACT_EMAIL : "") + ".");
+      $("email").focus();
+      return;
+    }
+    showError(err && err.name === "AbortError" ? "That took too long, so we stopped." : "We could not send your details.");
+  }
+});
+
+function showSuccess(p) {
+  const plan = PLANS[planSel.value];
+  $("sumPlan").textContent = p ? p.plan : plan.label;
+  $("sumPrice").textContent = plan.price;
+  $("sumName").textContent = p ? p.fullName : $("fullName").value.trim();
+  $("sumEmail").textContent = p ? p.email : $("email").value.trim();
+  $("sumClients").textContent = p ? String(p.activeClients) : $("activeClients").value.trim();
+  $("formView").classList.add("hidden"); $("successView").classList.remove("hidden");
+  form.reset(); $("successTitle").focus();
+}
+</script>
+</body>
+</html>
